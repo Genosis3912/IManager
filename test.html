@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Popup Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    /* Button */
+    .top-links-item {
+      cursor: pointer;
+      padding: 10px 15px;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      display: inline-block;
+      position: relative; /* parent for popup */
+    }
+
+    /* Popup */
+    .qr-popup {
+      position: absolute;
+      top: 100%; /* directly below button */
+      left: 50%;
+      transform: translateX(-50%); /* center under button */
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      width: 240px;
+      max-width: 90vw; /* responsive for mobile */
+      display: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 100;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* QR Image */
+    .qr-popup img.qr {
+      width: 120px;
+      height: 120px;
+      max-width: 60%; /* shrink on mobile */
+      margin-bottom: 10px;
+    }
+
+    /* Store Badge */
+    .qr-popup a img.store-badge {
+      width: 180px;
+      max-width: 80%;
+      height: auto;
+    }
+
+    /* Popup arrow */
+    .qr-popup::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 10px 10px 10px;
+      border-style: solid;
+      border-color: transparent transparent white transparent;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 500px) {
+      .qr-popup {
+        width: 90vw;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-links-item" id="downloadBtn">
+    📲 Download App
+
+    <div class="qr-popup" id="qrPopup">
+      <!-- QR Code -->
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://play.google.com/store/apps/details?id=com.daraz.android" alt="QR Code">
+
+      <!-- Google Play Badge -->
+      <a href="https://play.google.com/store/apps/details?id=com.daraz.android" target="_blank">
+        <img class="store-badge" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" 
+             alt="Get it on Google Play">
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("downloadBtn");
+    const popup = document.getElementById("qrPopup");
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation(); // stop bubbling
+      popup.style.display = popup.style.display === "block" ? "none" : "block";
+    });
+
+    // Hide when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!btn.contains(e.target)) {
+        popup.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
